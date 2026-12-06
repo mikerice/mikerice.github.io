@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import { getFilteredCollectionEntries, resolvePath } from '@lib/utils';
@@ -9,24 +10,24 @@ import EntryHeader from '@components/EntryHeader.astro';
 export async function getStaticPaths() {
   const { entries } = await getFilteredCollectionEntries('projects');
   return entries.map(post => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 }
 
 const entry = Astro.props;
-const { Content, headings } = await entry.render();
+const { Content, headings } = await render(entry);
 ---
 
 <Layout title={entry.data.title} description={entry.data.description} ogImage={entry.data.ogImage}>
   <Container>
     <div class="animate">
-      <BackToPrevious href={resolvePath('/projects', Astro.url.pathname)}
-        >All projects</BackToPrevious
-      >
+      <BackToPrevious href={resolvePath('/projects', Astro.url.pathname)}>
+        All projects
+      </BackToPrevious>
     </div>
 
-    <EntryHeader {...entry.data} body={entry.body} />
+    <EntryHeader {...entry.data} />
     {headings?.length ? <TableOfContents headings={headings} /> : undefined}
     <article class="animate">
       <hr />

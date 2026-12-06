@@ -1,6 +1,5 @@
-import tailwind from '@astrojs/tailwind';
 import { defineConfig, passthroughImageService } from 'astro/config';
-
+import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import pagefind from 'astro-pagefind';
@@ -9,7 +8,10 @@ import pagefind from 'astro-pagefind';
 export default defineConfig({
   site: 'https://mikerice.github.io',
   base: '/',
-  integrations: [tailwind(), sitemap(), mdx(), pagefind()],
+  integrations: [sitemap(), mdx(), pagefind()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   markdown: {
     shikiConfig: {
       theme: 'css-variables',

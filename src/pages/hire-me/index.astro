@@ -3,7 +3,6 @@ import ArrowCardButton from '@components/ArrowCardButton.astro';
 import RootPageIndex from '@components/RootPageIndex.astro';
 
 import { CONTACT } from '@consts';
-import { resolvePath } from '@lib/utils';
 
 const linkedInContact = CONTACT.find(contact => contact.type === 'LinkedIn');
 ---
@@ -48,15 +47,6 @@ const linkedInContact = CONTACT.find(contact => contact.type === 'LinkedIn');
       Please reach out via email at [mike.hj.rice@gmail.com] to discuss how I can help your
       organization.
     </p>
-
-    <p class="mt-8">Resume:</p>
-    <section>
-      <ArrowCardButton
-        href={resolvePath('/michael-rice-resume.pdf', Astro.url.pathname)}
-        text="Download PDF"
-        openInNewTab
-      />
-    </section>
   </div>
 
   {

@@ -7,7 +7,7 @@ The following scripts are available in the `package.json` file:
 - `preview`: Previews the production build locally.
 - `astro`: Runs Astro commands.
 
-To run these scripts, use `pnpm run <script-name>`.
+To run these scripts, use `pnpm run <script-name>`. Requires Node 24 (see `.node-version`).
 
 ## My Blog
 
@@ -18,5 +18,5 @@ This repository contains the source code for my personal blog. It showcases my p
 This project uses GitHub Actions for continuous integration and deployment. The workflow files are located in the `.github/workflows` directory. The main workflow includes:
 
 - Building the project on every push to the `main` branch.
-- Running tests to ensure code quality.
+- Type-checking with `astro check`.
 - Deploying the site to GitHub Pages.

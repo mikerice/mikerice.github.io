@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ArrowCardButton from './ArrowCardButton.astro';
-import { formatDateWithLastUpdateDate, resolvePath } from '@lib/utils';
+import { resolvePath } from '@lib/utils';
 
 type Props = {
   entry: CollectionEntry<'projects'>;
@@ -11,7 +11,7 @@ const { entry } = Astro.props;
 ---
 
 <ArrowCardButton
-  href={resolvePath(`/${entry.collection}/${entry.slug}`, Astro.url.pathname)}
+  href={resolvePath(`/${entry.collection}/${entry.id}`, Astro.url.pathname)}
   text={entry.data.title}
   textBelow={entry.data.description}
 />
