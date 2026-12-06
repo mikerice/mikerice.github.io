@@ -1,131 +1,36 @@
 ---
-import Search from 'astro-pagefind/components/Search';
+// Pagefind's built-in modal: handles ⌘K / Ctrl+K, Esc, focus and backdrop clicks.
+// Its trigger button lives in Header.astro.
+import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro';
 ---
 
-<aside data-pagefind-ignore>
-  <div
-    transition:persist
-    id="backdrop"
-    class="bg-[rgba(0, 0, 0, 0.5] invisible fixed left-0 top-0 z-50 flex h-screen w-full justify-center p-6 backdrop-blur-sm"
-  >
-    <div
-      id="pagefind-container"
-      class="m-0 flex h-fit max-h-[80%] w-full max-w-screen-sm flex-col overflow-auto rounded border border-black/15 bg-neutral-100 p-2 px-4 py-3 shadow-lg dark:border-white/20 dark:bg-neutral-900"
-    >
-      <Search
-        id="search"
-        className="pagefind-ui"
-        uiOptions={{
-          showImages: false,
-          excerptLength: 15,
-          resetStyles: false,
-        }}
-      />
-      <div class="mr-2 pb-1 pt-4 text-right text-xs dark:prose-invert">
-        Press <span class="prose text-xs dark:prose-invert"><kbd class="">Esc</kbd></span> or click anywhere
-        to close
-      </div>
-    </div>
-  </div>
-</aside>
-
-<script is:inline>
-  const magnifyingGlass = document.getElementById('magnifying-glass');
-  const backdrop = document.getElementById('backdrop');
-
-  function openPagefind() {
-    const searchDiv = document.getElementById('search');
-    const search = searchDiv.querySelector('input');
-    setTimeout(() => {
-      search.focus();
-    }, 0);
-    backdrop?.classList.remove('invisible');
-    backdrop?.classList.add('visible');
-  }
-
-  function closePagefind() {
-    const search = document.getElementById('search');
-    search.value = '';
-    backdrop?.classList.remove('visible');
-    backdrop?.classList.add('invisible');
-  }
-
-  // open pagefind
-  magnifyingGlass?.addEventListener('click', () => {
-    openPagefind();
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === '/') {
-      e.preventDefault();
-      openPagefind();
-    } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      openPagefind();
-    }
-  });
-
-  // close pagefind
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closePagefind();
-    }
-  });
-
-  // close pagefind when searched result(link) clicked
-  document.addEventListener('click', event => {
-    if (event.target.classList.contains('pagefind-ui__result-link')) {
-      closePagefind();
-    }
-  });
-
-  backdrop?.addEventListener('click', event => {
-    if (!event.target.closest('#pagefind-container')) {
-      closePagefind();
-    }
-  });
-
-  // prevent form submission
-  const form = document.getElementById('form');
-  form?.addEventListener('submit', event => {
-    event.preventDefault();
-  });
-</script>
+<div data-pagefind-ignore>
+  <PagefindConfig />
+  <pagefind-modal></pagefind-modal>
+</div>
 
 <style is:global>
   :root {
-    --pagefind-ui-scale: 0.75;
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 3px;
-    --pagefind-ui-font: 'Geist', sans-serif;
-    --pagefind-ui-primary: #3d3d3d;
-    --pagefind-ui-text: #3d3d3d;
-    --pagefind-ui-background: #ffffff;
-    --pagefind-ui-border: #d0d0d0;
-    --pagefind-ui-tag: #f5f5f5;
+    --pf-font: var(--font-sans);
+    --pf-background: var(--color-neutral-100);
+    --pf-border: rgb(0 0 0 / 0.15);
+    --pf-hover: rgb(0 0 0 / 0.05);
+    --pf-border-radius: 4px;
   }
 
-  .dark {
-    --pagefind-ui-primary: #d4d4d4;
-    --pagefind-ui-text: #d4d4d4;
-    --pagefind-ui-background: #171717;
-    --pagefind-ui-border: #404040;
-  }
-
-  #search input {
-    font-weight: normal;
-  }
-
-  #search p {
-    font-weight: normal;
-  }
-
-  #search .pagefind-ui__result-title {
-    font-weight: 600;
-  }
-
-  #search .pagefind-ui__message {
-    padding: 0;
-    padding-bottom: 0.75rem;
+  html.dark {
+    --pf-text: #e5e5e5;
+    --pf-text-secondary: #a0a0a0;
+    --pf-text-muted: #949494;
+    --pf-mark: #e5e5e5;
+    --pf-background: var(--color-neutral-900);
+    --pf-border: rgb(255 255 255 / 0.2);
+    --pf-border-focus: #555;
+    --pf-hover: rgb(255 255 255 / 0.05);
+    --pf-skeleton: #2a2a2a;
+    --pf-skeleton-shine: #333;
+    --pf-scroll-shadow: rgb(255 255 255 / 0.1);
+    --pf-outline-focus: #58a6ff;
+    --pf-icon-search: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.7549 11.255H11.9649L11.6849 10.985C12.6649 9.845 13.2549 8.365 13.2549 6.755C13.2549 3.165 10.3449 0.255005 6.75488 0.255005C3.16488 0.255005 0.254883 3.165 0.254883 6.755C0.254883 10.345 3.16488 13.255 6.75488 13.255C8.36488 13.255 9.84488 12.665 10.9849 11.685L11.2549 11.965V12.755L16.2549 17.745L17.7449 16.255L12.7549 11.255ZM6.75488 11.255C4.26488 11.255 2.25488 9.245 2.25488 6.755C2.25488 4.26501 4.26488 2.255 6.75488 2.255C9.24488 2.255 11.2549 4.26501 11.2549 6.755C11.2549 9.245 9.24488 11.255 6.75488 11.255Z' fill='%23e5e5e5'/%3E%3C/svg%3E%0A");
   }
 </style>

@@ -10,31 +10,27 @@ const anyBlogPosts = (await getFilteredCollectionEntries('blog')).entries.length
 const anyProjects = (await getFilteredCollectionEntries('projects')).entries.length > 0;
 ---
 
-<header transition:persist>
+<header transition:persist data-pagefind-ignore>
   <Container>
     <div class="flex flex-wrap justify-between gap-y-2">
       <TextLink href={resolvePath('/')} underline={false}>
-        {(<Logo title={GLOBAL.title} />)}
+        {<Logo title={GLOBAL.title} />}
       </TextLink>
       <nav class="flex items-center gap-4 font-mono text-sm">
-        <TextLink href={resolvePath('/hire-me', Astro.url.pathname)}>for hire</TextLink>
-        {' '}
-        {
-          anyBlogPosts && (
-            <>
-              <span>{`|`}</span>
-              <TextLink href={resolvePath('/blog', Astro.url.pathname)}>blog</TextLink>
-            </>
-          )
-        }
-        {
-          anyProjects && (
-            <>
-              <span>{`|`}</span>
-              <TextLink href={resolvePath('/projects', Astro.url.pathname)}>projects</TextLink>
-            </>
-          )
-        }
+        <TextLink href={resolvePath('/hire-me', Astro.url.pathname)}>for hire</TextLink>{' '}
+        {anyBlogPosts && (
+          <>
+            <span>{`|`}</span>
+            <TextLink href={resolvePath('/blog', Astro.url.pathname)}>blog</TextLink>
+          </>
+        )}
+        {anyProjects && (
+          <>
+            <span>{`|`}</span>
+            <TextLink href={resolvePath('/projects', Astro.url.pathname)}>projects</TextLink>
+          </>
+        )}
+        <pagefind-modal-trigger compact></pagefind-modal-trigger>
       </nav>
     </div>
   </Container>

@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import { getNavigationEntries, getFilteredCollectionEntries, resolvePath } from '@lib/utils';
@@ -11,14 +12,14 @@ import EntryHeader from '@components/EntryHeader.astro';
 export async function getStaticPaths() {
   const { entries } = await getFilteredCollectionEntries('blog');
   return entries.map(post => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 }
 const { prevPost, nextPost } = await getNavigationEntries('blog', Astro.params.slug);
 
 const entry = Astro.props;
-const { Content, headings } = await entry.render();
+const { Content, headings } = await render(entry);
 ---
 
 <Layout title={entry.data.title} description={entry.data.description} ogImage={entry.data.ogImage}>
@@ -28,13 +29,15 @@ const { Content, headings } = await entry.render();
         All blog posts
       </BackToPrevious>
     </div>
-    <EntryHeader {...entry.data} body={entry.body} />
+    <EntryHeader {...entry.data} />
 
     {headings.length > 0 && <TableOfContents headings={headings} />}
     <article class="animate">
       <Content />
       <hr class="my-4" />
-      <div class="my-12"><BlogAuthor /></div>
+      <div class="my-12">
+        <BlogAuthor />
+      </div>
 
       <hr class="my-4" />
       <div class="my-4">

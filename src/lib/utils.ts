@@ -81,7 +81,7 @@ export async function getNavigationEntries<T extends CollectionName>(
   }
 
   const { entries } = await getFilteredCollectionEntries(collectionName);
-  const currentIndex = entries.findIndex(entry => entry.slug === referenceSlug);
+  const currentIndex = entries.findIndex(entry => entry.id === referenceSlug);
 
   return {
     nextPost: entries[currentIndex + 1],
